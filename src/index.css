@@ -1,0 +1,205 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/nunito';
+@import 'tailwindcss';
+
+/*
+ * Палитра FlowPulse: белая основа и чёрный текст, три спокойных акцента —
+ * коралловый красный (проблемы, главные действия), мятный зелёный (готово,
+ * Kaizen-идеи) и голубой (в работе, ссылки). Крупные цифры и заголовки —
+ * округлый Nunito, основной текст — Inter.
+ */
+@theme {
+  --font-sans: 'Inter Variable', 'Segoe UI', system-ui, -apple-system, 'Roboto', sans-serif;
+  --font-display: 'Nunito Variable', 'Inter Variable', 'Segoe UI', system-ui, sans-serif;
+
+  --color-ink: #111214;
+  --color-ice: #f4f5f7;
+
+  --color-coral: #f2564d;
+  --color-coral-soft: #ffedeb;
+  --color-coral-deep: #d63c33;
+  --color-mint: #12b886;
+  --color-mint-soft: #e1f7ee;
+  --color-mint-deep: #0b8a63;
+  --color-azure: #3478f6;
+  --color-azure-soft: #e8f0fe;
+  --color-azure-deep: #1f5fd1;
+
+  /* «sky» → голубая шкала */
+  --color-sky-50: #f2f7ff;
+  --color-sky-100: #e8f0fe;
+  --color-sky-200: #c9dcfd;
+  --color-sky-300: #9cc0fb;
+  --color-sky-400: #6a9ff8;
+  --color-sky-500: #3478f6;
+  --color-sky-600: #1f5fd1;
+  --color-sky-700: #1a4ea9;
+
+  /* «pink» → коралловая шкала */
+  --color-pink-50: #fff6f5;
+  --color-pink-100: #ffedeb;
+  --color-pink-200: #ffd3cf;
+  --color-pink-300: #ffb0a9;
+  --color-pink-400: #f8837b;
+  --color-pink-500: #f2564d;
+  --color-pink-600: #d63c33;
+  --color-pink-700: #ad2c25;
+
+  /* «slate» → нейтральные холодные серые */
+  --color-slate-50: #f8f9fa;
+  --color-slate-100: #f1f2f4;
+  --color-slate-200: #e4e6ea;
+  --color-slate-300: #cdd0d6;
+  --color-slate-400: #9a9ea6;
+  --color-slate-500: #73777f;
+  --color-slate-600: #53575e;
+  --color-slate-700: #3a3d42;
+  --color-slate-800: #24262a;
+  --color-slate-900: #141517;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* Крупный плакатный заголовок — как на референсе */
+.poster {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+button {
+  cursor: pointer;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes drawer-in {
+  from {
+    transform: translateX(32px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes toast-in {
+  from {
+    transform: translateY(-12px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes splash-pop {
+  0% {
+    transform: scale(0.6) rotate(-8deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.06) rotate(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translateY(-10px) rotate(var(--r, 0deg));
+  }
+}
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(18, 184, 134, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(18, 184, 134, 0);
+  }
+}
+.sheet-in {
+  animation: sheet-in 0.24s ease-out;
+}
+.drawer-in {
+  animation: drawer-in 0.22s ease-out;
+}
+.toast-in {
+  animation: toast-in 0.2s ease-out;
+}
+.splash-pop {
+  animation: splash-pop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.float {
+  animation: float 5s ease-in-out infinite;
+}
+.pulse-dot {
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet-in,
+  .drawer-in,
+  .toast-in,
+  .splash-pop,
+  .float,
+  .pulse-dot {
+    animation: none;
+  }
+}
+
+@keyframes story-fill {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+.story-fill {
+  animation: story-fill 4.2s linear forwards;
+}
